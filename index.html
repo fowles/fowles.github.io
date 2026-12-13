@@ -1,28 +1,275 @@
-<html>
-  <head><title>Matt Kulukundis's Site</title></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matt Kulukundis</title>
+  <meta name="description" content="Matt Kulukundis: C++ engineer, co-founder of BrontoSource, co-designer of Abseil's Swiss Tables. Projects and talks.">
   <style>
-    html {
-      padding: 0;
-      margin: 0;
+    :root {
+      --bg: #fbfaf7;
+      --fg: #1f2328;
+      --muted: #5f6670;
+      --accent: #2f6f4f;
+      --card: #ffffff;
+      --border: #e4e1da;
     }
-    h1 {
-      font-family: sans-serif;
-      font-size: 30pt;
-      top: 0;
-      left: 0;
-      right: 0;
-      text-align: center;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181b;
+        --fg: #e6e6e3;
+        --muted: #9aa0a6;
+        --accent: #7fc3a0;
+        --card: #1f2226;
+        --border: #30343a;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+
+    header.hero {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    header.hero img {
+      width: 11rem; height: 11rem;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+    }
+    h1 { font-size: 2.4rem; line-height: 1.1; margin: 0 0 .5rem; }
+    .tagline { color: var(--muted); margin: 0 0 .75rem; }
+    nav.links { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-weight: 500; }
+
+    section { margin-top: 3rem; }
+    h2 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .4rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+    .card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+    .card p { margin: 0 0 .5rem; color: var(--muted); font-size: .95rem; }
+    .card .meta { font-size: .85rem; display: flex; gap: .9rem; flex-wrap: wrap; }
+
+    ul.talks { list-style: none; margin: 0; padding: 0; }
+    ul.talks li {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 1rem;
+      padding: .7rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    ul.talks li:last-child { border-bottom: none; }
+    .venue { color: var(--muted); font-size: .9rem; padding-top: .1rem; }
+    .talk-title { font-weight: 600; }
+    .talk-links { font-size: .9rem; display: flex; gap: .9rem; flex-wrap: wrap; }
+    .note { color: var(--muted); font-size: .9rem; }
+
+    footer { margin-top: 4rem; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    @media (max-width: 600px) {
+      header.hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      nav.links { justify-content: center; }
+      ul.talks li { grid-template-columns: 1fr; gap: .1rem; }
     }
   </style>
-  <body>
-    <h1>Matt Kulukundis's Site</h1>
-    <img src="feeding_rambutan.jpg" alt="Matt Kulukundis feeding a rambutan to an elephant in Sri Lanka" width=500>
-    <ul>
-      <li><a href='game-of-life/index.html'>A Game Of Life</a> - Ludum Dare 46</li>
-      <li>Designing a Fast, Efficient, Cache-friendly Hash Table, Step by Step - <a href='https://youtu.be/ncHmEUmJZf4'>CppCon 2017 Recording</a></li>
-      <li>Abseil's Open Source Hashtables: 2 Years In - <a href='https://youtu.be/JZE3_0qvrMg'>CppCon 2019 Recording</a></li>
-      <li>Building a lock free multi-producer multi-consumer queue - <a href='building-a-lock-free-mpmc-queue/index.html'>Presentation</a> - <a href='https://youtu.be/_qaKkHuHYE0'>CppCon 2021 Recording</a></li>
-      <li>Uneleashing protobuf evolution - <a href='unleashing-protobuf-evolution/index.html'>Presentation</a></li>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <img src="feeding_rambutan.jpg" alt="Matt Kulukundis feeding a rambutan to an elephant in Sri Lanka">
+    <div>
+      <h1>Matt Kulukundis</h1>
+      <p class="tagline">
+        C++ engineer. Co-founder and CEO of
+        <a href="https://brontosource.dev">BrontoSource</a>, which builds automated
+        refactoring tools for large C++ codebases. Previously at Google, where I helped
+        design Abseil's Swiss Tables and worked on Protocol Buffers.
+      </p>
+      <nav class="links">
+        <a href="https://github.com/fowles">GitHub</a>
+        <a href="#projects">Projects</a>
+        <a href="#talks">Talks</a>
+        <a href="#elsewhere">Elsewhere</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+      <div class="card">
+        <h3><a href="https://brontosource.dev">BrontoSource</a></h3>
+        <p>Automated refactoring and migration tools that modernize legacy C and C++ codebases at scale.</p>
+        <div class="meta">
+          <a href="https://brontosource.dev">Website</a>
+          <a href="https://github.com/brontosource/bronto">GitHub</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3><a href="https://abseil.io/about/design/swisstables">Swiss Tables</a></h3>
+        <p>Abseil's fast, cache-friendly open-addressing hash tables: <code>absl::flat_hash_map</code> and friends.</p>
+        <div class="meta">
+          <a href="https://abseil.io/about/design/swisstables">Design notes</a>
+          <a href="https://github.com/abseil/abseil-cpp">abseil-cpp</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3><a href="https://protobuf.dev/editions/overview/">Protobuf Editions</a></h3>
+        <p>An evolution of Protocol Buffers that replaces the proto2/proto3 split with individually controllable features.</p>
+        <div class="meta">
+          <a href="https://protobuf.dev/editions/overview/">Docs</a>
+          <a href="https://github.com/protocolbuffers/protobuf">protobuf</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/fowles/pratdiff">pratdiff</a></h3>
+        <p>A diff tool that colorizes changes at both the line and the token level.</p>
+        <div class="meta"><a href="https://github.com/fowles/pratdiff">GitHub</a></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/fowles/building-a-lock-free-mpmc-queue">Lock-free MPMC queue</a></h3>
+        <p>Code and slides for a lock-free multi-producer, multi-consumer queue built for tcmalloc.</p>
+        <div class="meta">
+          <a href="building-a-lock-free-mpmc-queue/index.html">Slides</a>
+          <a href="https://github.com/fowles/building-a-lock-free-mpmc-queue">GitHub</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/fowles/underwater-color">underwater-color</a></h3>
+        <p>Several color-correction methods for underwater photos, written in Python.</p>
+        <div class="meta">
+          <a href="https://github.com/fowles/underwater-color">GitHub</a>
+          <a href="http://mfk.pics">mfk.pics</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3><a href="game-of-life/index.html">A Game of Life</a></h3>
+        <p>My Ludum Dare 46 entry. Playable in your browser.</p>
+        <div class="meta">
+          <a href="game-of-life/index.html">Play</a>
+          <a href="https://github.com/fowles/ludum-dare-46-a-game-of-life">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talks">
+    <h2>Talks</h2>
+    <ul class="talks">
+      <li>
+        <div class="venue">C++Now 2025</div>
+        <div>
+          <div class="talk-title">Growing Your Toolkit From Refactoring to Automated Migrations</div>
+          <div class="talk-links"><a href="https://www.youtube.com/watch?v=vqFEKvI0GmU">Video</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">C++Now 2025</div>
+        <div>
+          <div class="talk-title">Lightning Talk: Ship Comms – How Do They Work?</div>
+          <div class="talk-links"><a href="https://www.youtube.com/watch?v=RFvnXCHS57M">Video</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">C++Now</div>
+        <div>
+          <div class="talk-title">Lightning Talk: Replace Git With JJ</div>
+          <div class="talk-links"><a href="https://www.youtube.com/watch?v=mbK8szLJ-2w">Video</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">CppCon 2023</div>
+        <div>
+          <div class="talk-title">Unleashing Protobuf Evolution</div>
+          <div class="talk-links"><a href="unleashing-protobuf-evolution/index.html">Slides</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">CNCF</div>
+        <div>
+          <div class="talk-title">Introducing Protobuf Editions <span class="note">(with Mike Kruskal)</span></div>
+          <div class="talk-links"><a href="https://www.youtube.com/watch?v=ZbuzwsA_iOc">Video</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">GOTO 2022</div>
+        <div>
+          <div class="talk-title">Software Engineering at Google <span class="note">(with Titus Winters)</span></div>
+          <div class="talk-links"><a href="https://www.youtube.com/watch?v=WlGFkwe_9cM">Video</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">CppCon 2021</div>
+        <div>
+          <div class="talk-title">Building a Lock-free Multi-producer, Multi-consumer Queue for tcmalloc</div>
+          <div class="talk-links">
+            <a href="https://youtu.be/_qaKkHuHYE0">Video</a>
+            <a href="building-a-lock-free-mpmc-queue/index.html">Slides</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">CppCon 2019</div>
+        <div>
+          <div class="talk-title">Abseil's Open Source Hashtables: 2 Years In</div>
+          <div class="talk-links"><a href="https://youtu.be/JZE3_0qvrMg">Video</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">CppCon 2017</div>
+        <div>
+          <div class="talk-title">Designing a Fast, Efficient, Cache-friendly Hash Table, Step by Step</div>
+          <div class="talk-links"><a href="https://youtu.be/ncHmEUmJZf4">Video</a></div>
+        </div>
+      </li>
     </ul>
-  </body>
+  </section>
+
+  <section id="elsewhere">
+    <h2>Elsewhere</h2>
+    <ul class="talks">
+      <li>
+        <div class="venue">CppCast 2025</div>
+        <div>
+          <div class="talk-title">BrontoSource and Swiss Tables</div>
+          <div class="talk-links"><a href="https://cppcast.com/brontosource_and_swiss_tables/">Episode</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">Photography</div>
+        <div>
+          <div class="talk-title">Underwater photos</div>
+          <div class="talk-links"><a href="http://mfk.pics">mfk.pics</a></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <footer>Hosted on GitHub Pages.</footer>
+</main>
+</body>
 </html>
