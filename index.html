@@ -88,6 +88,7 @@
     .talk-title { font-weight: 600; }
     .talk-links { font-size: .9rem; display: flex; gap: .9rem; flex-wrap: wrap; }
     .note { color: var(--muted); font-size: .9rem; }
+    .talk-summary { margin: .2rem 0 .3rem; color: var(--muted); font-size: .95rem; }
 
     footer { margin-top: 4rem; color: var(--muted); font-size: .85rem; text-align: center; }
 
@@ -184,6 +185,7 @@
         <div class="venue">CppCon 2026</div>
         <div>
           <div class="talk-title">Pointers to Power: Navigating Organizational Influence</div>
+          <p class="talk-summary">Getting a project approved, or killed, often depends less on technical merit than on who holds the keys and what they need to hear. Case studies from library design fights, infrastructure rewrites, and a few failures show how to find the real decision-maker, break expert deadlock with a position paper, and build toward an audacious goal.</p>
           <div class="talk-links">
             <a href="https://www.youtube.com/watch?v=09L1MMBs5XM">Video</a>
             <a href="https://docs.brontosource.dev/presentations/2026/cppcon/pointers-to-power/1">Slides</a>
@@ -193,7 +195,9 @@
       <li>
         <div class="venue">CppCast 2025</div>
         <div>
-          <div class="talk-title">BrontoSource and Swiss Tables <span class="note">(interviewed by Timur Doumler and Phil Nash)</span></div>
+          <div class="talk-title">BrontoSource and Swiss Tables <span
+               class="note">(interview with Timur Doumler and Phil Nash)</span></div>
+          <p class="talk-summary">A conversation about BrontoSource and its approach to refactoring, updating, and migrating large C++ codebases. It also revisits the design and history of Swiss Tables.</p>
           <div class="talk-links"><a href="https://cppcast.com/brontosource_and_swiss_tables/">Episode</a></div>
         </div>
       </li>
@@ -201,13 +205,18 @@
         <div class="venue">C++Now 2025</div>
         <div>
           <div class="talk-title">Growing Your Toolkit From Refactoring to Automated Migrations</div>
-          <div class="talk-links"><a href="https://www.youtube.com/watch?v=vqFEKvI0GmU">Video</a></div>
+          <p class="talk-summary">As codebases grow and age, keeping tech debt under control takes more powerful primitives than hand refactoring. This talk defines truly automated migrations and gives concrete guidance for planning and running them, with stories of common pitfalls and unexpected successes.</p>
+          <div class="talk-links">
+            <a href="https://www.youtube.com/watch?v=vqFEKvI0GmU">Video</a>
+            <a href="https://brontosource.dev/presentations/2025/cppnow/growing-your-toolkit/index.html">Slides</a>
+          </div>
         </div>
       </li>
       <li>
         <div class="venue">C++Now 2025</div>
         <div>
           <div class="talk-title">Lightning Talk: Ship Comms – How Do They Work?</div>
+          <p class="talk-summary">How do we know where every ship in the world is at all times? The answer is a long chain of historical protocols layered on top of each other.</p>
           <div class="talk-links"><a href="https://www.youtube.com/watch?v=RFvnXCHS57M">Video</a></div>
         </div>
       </li>
@@ -215,6 +224,7 @@
         <div class="venue">CNCF</div>
         <div>
           <div class="talk-title">Introducing Protobuf Editions <span class="note">(with Mike Kruskal)</span></div>
+          <p class="talk-summary">Protobuf makes schema evolution a central design principle, but evolving the code generated from a schema, independently of the schema, has had no easy answer. Protobuf Editions is a new evolution mechanism that unlocks that potential.</p>
           <div class="talk-links">
             <a href="https://www.youtube.com/watch?v=ZbuzwsA_iOc">Video</a>
             <a href="unleashing-protobuf-evolution/index.html">Slides</a>
@@ -225,6 +235,7 @@
         <div class="venue">GOTO 2022</div>
         <div>
           <div class="talk-title">Software Engineering at Google <span class="note">(interview with Titus Winters)</span></div>
+          <p class="talk-summary">What is the difference between programming and software engineering? A GOTO Book Club conversation on the lessons Google's teams learned about writing sustainable code, what Google is still trying to improve, and which decisions are hard to undo.</p>
           <div class="talk-links"><a href="https://www.youtube.com/watch?v=WlGFkwe_9cM">Video</a></div>
         </div>
       </li>
@@ -232,6 +243,7 @@
         <div class="venue">CppCon 2021</div>
         <div>
           <div class="talk-title">Building a Lock-free Multi-producer, Multi-consumer Queue for tcmalloc</div>
+          <p class="talk-summary">The story of building a lock-free multi-producer, multi-consumer queue, based on the LMAX disruptor pattern, to replace a component in tcmalloc. It covers refactoring for testability, micro benchmarks that conflicted with system-level metrics, and debugging difficult concurrency bugs.</p>
           <div class="talk-links">
             <a href="https://youtu.be/_qaKkHuHYE0">Video</a>
             <a href="building-a-lock-free-mpmc-queue/index.html">Slides</a>
@@ -242,6 +254,7 @@
         <div class="venue">CppCon 2019</div>
         <div>
           <div class="talk-title">Abseil's Open Source Hashtables: 2 Years In</div>
+          <p class="talk-summary">A retrospective on rolling out Swiss Tables across Google and open sourcing them in Abseil. It covers optimizations after launch, design choices that paid off, and what fleet-wide monitoring of hash tables revealed.</p>
           <div class="talk-links"><a href="https://youtu.be/JZE3_0qvrMg">Video</a></div>
         </div>
       </li>
@@ -249,6 +262,7 @@
         <div class="venue">CppCon 2017</div>
         <div>
           <div class="talk-title">Designing a Fast, Efficient, Cache-friendly Hash Table, Step by Step</div>
+          <p class="talk-summary">C++ hash table design traces back to the SGI STL, while hardware has changed dramatically since. This talk walks step by step from std::unordered_map to SwissTable, a 2-level N-way associative design with 2-3x better performance and significant memory savings.</p>
           <div class="talk-links"><a href="https://youtu.be/ncHmEUmJZf4">Video</a></div>
         </div>
       </li>
